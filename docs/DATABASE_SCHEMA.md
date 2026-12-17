@@ -24,3 +24,9 @@ Grading scales, term names, session labels, promotion rules and report-card temp
 
 ## Privacy
 Student and parent contact details, health/safeguarding notes, financial records and staff records require restricted access. Sensitive fields should be separated where practical and accessed only by authorized roles.
+
+## Academic years and terms
+- `academic_sessions` represents an academic year/session. Only one session may be current per school.
+- `academic_terms` belongs to one session and school; term order and name are unique within that academic year. Terms support date ranges and one current term per school.
+- Composite foreign keys prevent a term from referencing another school's session. A database trigger validates term dates against the linked session.
+- RLS allows active school members to read terms; proprietor, principal and administrator memberships manage them. Current-period selector functions run as SECURITY INVOKER and remain subject to RLS.

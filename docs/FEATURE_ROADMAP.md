@@ -80,3 +80,8 @@
 - [x] Daily attendance summary counts
 - [x] Database RLS policies for teachers, school leadership and HR
 - [ ] End-to-end attendance entry test with a confirmed school account
+
+- [x] Academic years with date ranges and current-year selection
+- [x] Terms linked to academic years, configurable term name/order/date ranges
+- [x] Current-term selection also selects its parent academic year
+- [x] Academic term CRUD and school-scoped RLS

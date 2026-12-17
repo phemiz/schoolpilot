@@ -83,3 +83,14 @@
 - Student attendance is available to proprietor, principal, administrator and teacher roles; staff attendance is limited to proprietor, principal, administrator and HR roles by database RLS.
 - End-to-end register entry still requires a confirmed test account and active school data.
 - Added a follow-up attendance policy migration that requires marked_by to match the authenticated user on inserts and updates, preserving trustworthy attribution.
+
+## 2026-12-17 — Academic years and terms
+- Added `academic_terms`, linked to an academic session with composite school/session foreign key, unique term order and name per year, date checks, indexes and one-current-term-per-school constraint.
+- Added school-scoped RLS: active school members can read terms; proprietor, principal and administrator roles can create, update and delete them. Explicit authenticated grants complement RLS; anonymous access is revoked.
+- Added transactional current academic year and current term selectors as SECURITY INVOKER functions, so the caller's RLS permissions remain in force. Selecting a current term also selects its parent academic year.
+- Added a database trigger validating term dates against the linked academic year.
+- Rebuilt `/workspace/academic-sessions` as Academic years & terms: create years, set current year, create terms with configurable name/order/dates, edit terms, set current term and delete non-current records.
+- Added a read-only view for non-management school roles; write access remains enforced by database policies.
+- Verified database migration history, terms table existence, RLS enabled, two term policies and both selector functions. Existing academic session and term counts remain zero; no school records were seeded.
+- ESLint, TypeScript and Next.js production build passed. Build includes the dynamic `/workspace/academic-sessions` route.
+- Committed as `9b1f771` and pushed to `phemiz/schoolpilot` main; Vercel production deployment status still needs confirmation.
