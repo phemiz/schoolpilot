@@ -1,69 +1,73 @@
-import Image from "next/image";
+import {
+  ArrowUpRight, Bell, BookOpen, Bus, CalendarDays, ChevronDown, ChevronRight,
+  CircleHelp, ClipboardCheck, CreditCard, GraduationCap, LayoutDashboard,
+  MessageSquare, MoreHorizontal, Plus, Search, Settings2, ShieldCheck, Users,
+  Wallet, Clock3
+} from "lucide-react";
 
+const navGroups = [
+  { title: "WORKSPACE", items: [
+    { label: "Overview", icon: LayoutDashboard, active: true },
+    { label: "Students", icon: GraduationCap },
+    { label: "Staff & Teachers", icon: Users },
+    { label: "Attendance", icon: ClipboardCheck },
+    { label: "Academics", icon: BookOpen },
+    { label: "Timetable", icon: CalendarDays },
+  ]},
+  { title: "SCHOOL OPERATIONS", items: [
+    { label: "Fees & Finance", icon: Wallet },
+    { label: "Communication", icon: MessageSquare },
+    { label: "Transport", icon: Bus },
+  ]},
+];
+const activities = [
+  { initials: "AO", name: "Attendance submitted", detail: "Mrs. A. Okafor · Primary 5 Blue", time: "8:42 AM", tone: "mint" },
+  { initials: "FE", name: "Fee payment recorded", detail: "Student fee ledger · Demo record", time: "8:26 AM", tone: "blue" },
+  { initials: "RS", name: "Assessment uploaded", detail: "Mr. R. Salami · Mathematics", time: "Yesterday", tone: "violet" },
+];
+const classes = [
+  { name: "Primary 4 Gold", subject: "Mathematics", teacher: "Mrs. A. Okafor", time: "09:00 – 09:40", status: "In progress", progress: 68 },
+  { name: "JSS 2 Blue", subject: "Basic Science", teacher: "Mr. R. Salami", time: "09:00 – 09:40", status: "In progress", progress: 54 },
+  { name: "SS 1 A", subject: "English Language", teacher: "Mrs. T. Bello", time: "10:00 – 10:40", status: "Upcoming", progress: 0 },
+];
+function MetricCard({ label, value, note, icon: Icon, trend, color }: {
+  label: string; value: string; note: string; icon: typeof Users; trend: string; color: string;
+}) {
+  return <article className="metric-card"><div className="metric-top"><span>{label}</span><span className={`metric-icon ${color}`}><Icon size={18}/></span></div><div className="metric-value">{value}</div><div className="metric-foot"><span className="trend"><ArrowUpRight size={14}/>{trend}</span><span>{note}</span></div></article>;
+}
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+  return <main className="app-shell">
+    <aside className="sidebar">
+      <a className="brand" href="#"><span className="brand-mark"><GraduationCap size={23}/></span><span>schoolpilot<span className="brand-ng">NG</span><small>School operations, simplified</small></span></a>
+      <div className="school-switch"><span className="school-avatar">C</span><span className="school-switch-text"><b>Crestview Academy</b><small>Demo workspace</small></span><ChevronDown size={16}/></div>
+      <nav className="side-nav">{navGroups.map(group => <section key={group.title}><p className="nav-heading">{group.title}</p>{group.items.map(item => <a key={item.label} href={item.active ? "#" : "#modules"} className={`nav-link ${item.active ? "active" : ""}`}><item.icon size={18}/><span>{item.label}</span>{item.label === "Communication" && <i className="nav-count">3</i>}</a>)}</section>)}</nav>
+      <div className="sidebar-bottom"><a className="nav-link" href="#modules"><Settings2 size={18}/><span>Settings</span></a><a className="nav-link" href="#help"><CircleHelp size={18}/><span>Help centre</span></a><div className="profile-mini"><div className="profile-avatar">FA</div><div><b>School Admin</b><small>Administrator</small></div><MoreHorizontal size={18}/></div></div>
+    </aside>
+    <section className="main-area">
+      <header className="topbar"><div className="breadcrumb">Workspace <ChevronRight size={14}/> <b>Overview</b></div><div className="top-actions"><div className="search-box"><Search size={16}/><span>Search anything...</span><kbd>⌘ K</kbd></div><button className="icon-button" aria-label="Notifications"><Bell size={19}/><i/></button><div className="top-avatar">FA</div></div></header>
+      <div className="page-content">
+        <div className="welcome-row"><div><div className="eyebrow"><span className="live-dot"/> SCHOOL OVERVIEW</div><h1>Good morning, Admin <span>✦</span></h1><p>Here’s what’s happening across your school today.</p></div><button className="date-button"><CalendarDays size={16}/> Tuesday, 16 December 2026 <ChevronDown size={15}/></button></div>
+        <div className="demo-notice"><ShieldCheck size={17}/><span><b>Preview workspace</b> — figures and activity below are sample data, not live school records.</span></div>
+        <div className="section-heading"><div><h2>At a glance</h2><p>Your school’s key numbers for this term</p></div><button className="subtle-button">This term <ChevronDown size={14}/></button></div>
+        <div className="metrics-grid">
+          <MetricCard label="Total students" value="1,248" note="vs last term" trend="+8.2%" icon={GraduationCap} color="violet"/>
+          <MetricCard label="Teaching staff" value="64" note="active staff" trend="+3 new" icon={Users} color="blue"/>
+          <MetricCard label="Attendance today" value="94.6%" note="1,180 present" trend="+2.4%" icon={ClipboardCheck} color="mint"/>
+          <MetricCard label="Fees collected" value="₦18.4m" note="of ₦24.0m expected" trend="76.7%" icon={CreditCard} color="amber"/>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="content-grid">
+          <section className="panel classes-panel"><div className="panel-heading"><div><h2>Classroom activity</h2><p>Today’s timetable at a glance</p></div><a href="#modules">View timetable <ChevronRight size={14}/></a></div>
+            <div className="class-list">{classes.map((c,i)=><div className="class-row" key={c.name}><div className={`class-symbol symbol-${i}`}><BookOpen size={18}/></div><div className="class-info"><b>{c.name}</b><span>{c.subject} · {c.teacher}</span><div className="progress-track"><i style={{width:`${c.progress}%`}}/></div></div><div className="class-meta"><span className={c.progress ? "status-live" : "status-next"}>{c.status}</span><small><Clock3 size={12}/>{c.time}</small></div></div>)}</div>
+            <div className="panel-footer"><span>Showing sample timetable entries</span><button aria-label="More classroom activity"><MoreHorizontal size={18}/></button></div>
+          </section>
+          <section className="panel activity-panel"><div className="panel-heading"><div><h2>Recent activity</h2><p>Latest updates from your school</p></div><button className="dots-button" aria-label="More activity"><MoreHorizontal size={19}/></button></div>
+            <div className="activity-list">{activities.map(a=><div className="activity-row" key={a.name}><div className={`activity-avatar ${a.tone}`}>{a.initials}</div><div className="activity-copy"><b>{a.name}</b><span>{a.detail}</span></div><time>{a.time}</time></div>)}</div><a className="activity-link" href="#modules">View all activity <ChevronRight size={14}/></a>
+          </section>
         </div>
-      </main>
-    </div>
-  );
+        <div className="section-heading modules-heading" id="modules"><div><h2>School management</h2><p>Quick access to your everyday tools</p></div><button className="primary-button"><Plus size={16}/> Add new</button></div>
+        <div className="module-grid">{[{icon:GraduationCap,title:"Student records",desc:"Admissions, profiles and class lists",color:"violet"},{icon:ClipboardCheck,title:"Attendance",desc:"Daily registers and attendance reports",color:"mint"},{icon:BookOpen,title:"Academics & results",desc:"Subjects, assessments and report cards",color:"blue"},{icon:Wallet,title:"Fees & finance",desc:"Invoices, payments and balances",color:"amber"}].map(m=><a href="#modules" className="module-card" key={m.title}><span className={`module-icon ${m.color}`}><m.icon size={20}/></span><span className="module-copy"><b>{m.title}</b><small>{m.desc}</small></span><ChevronRight size={17}/></a>)}</div>
+        <footer className="page-footer"><span>SchoolPilot NG · Independent school management platform</span><span>Built for schools in Nigeria <span className="footer-dot">•</span> v0.1.0</span></footer>
+      </div>
+    </section>
+  </main>;
 }

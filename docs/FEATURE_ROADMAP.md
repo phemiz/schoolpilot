@@ -1,0 +1,82 @@
+# Feature Roadmap
+
+## Phase 0 — Foundation (substantially complete)
+- [x] Separate Next.js project scaffold
+- [x] Initial responsive workspace preview
+- [x] Architecture, schema and security planning
+- [x] Login and signup screens
+- [x] School onboarding flow
+- [x] Supabase SSR client and session proxy
+- [x] Dedicated Supabase project created and activated
+- [x] Initial multi-tenant migration applied
+- [x] Nine foundation tables protected by RLS
+- [x] Authenticated school workspace with school-scoped live counts
+- [x] Sign-out endpoint
+- [ ] End-to-end signup, email confirmation, login and school registration test
+- [ ] Verify proprietor membership trigger with a real test account
+- [ ] Review and consolidate duplicate permissive SELECT policies
+
+## Phase 1 — School setup (next)
+- [ ] School profile editing
+- [ ] Branch management
+- [ ] Academic sessions and terms
+- [ ] Classes and subjects CRUD
+- [ ] Student records CRUD and admission numbers
+- [ ] Staff records CRUD
+- [ ] Role management, invitations and audit trail
+
+## Phase 2 — Daily operations
+- Teacher/staff attendance
+- Student arrival and departure registers
+- Timetable and lesson activity
+- Attendance reports and notifications
+
+## Phase 3 — Academics
+- Assessments, results and configurable Nigerian grading
+- Report cards and promotion workflow
+- Assignments and learning resources
+- CBT with controlled question banks and marking
+
+## Phase 4 — Family and finance
+- Parent/student portal
+- Fee invoices, payment recording and receipts
+- Expenses and finance reporting
+- Parent communication
+
+## Phase 5 — Mobile and advanced workflows
+- Android app and offline-first attendance
+- QR/digital ID workflows
+- Transport operations
+- Analytics and governed AI assistance
+
+## Explicit exclusions for MVP
+- Covert location tracking
+- Covert classroom audio/video recording
+- Unverified payment claims or automatic financial posting without reconciliation
+- AI decisions that independently determine student discipline, grades or staff employment
+
+## Phase 1 progress update — 2026-12-17
+- [x] Academic sessions listing, creation and deletion
+- [x] Classes listing, creation and deletion
+- [x] Subjects listing, creation and deletion
+- [ ] School profile editing
+- [ ] Branch management
+- [ ] Student records CRUD and admission numbers
+- [ ] Staff records CRUD
+- [ ] Role management, invitations and audit trail
+
+- [x] Student records: register, list and delete; unique admission numbers enforced by the database
+- [x] Staff records: register, list and delete; unique staff numbers enforced by the database
+
+- [x] School profile editing (name, email, phone, country and timezone)
+- [x] Branch management (create, list and delete)
+- [ ] Enable Supabase Auth leaked-password protection and review multiple permissive SELECT policies
+
+## Attendance implementation � 2026-12-17
+- [x] School-scoped student attendance register (present, absent, late, excused)
+- [x] Staff attendance register with check-in and check-out times
+- [x] Per-person, per-day uniqueness to prevent duplicate attendance rows
+- [x] Date selection and class filtering
+- [x] Daily attendance summary counts
+- [x] Database RLS policies for teachers, school leadership and HR
+- [ ] End-to-end attendance entry test with a confirmed school account

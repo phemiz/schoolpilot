@@ -1,0 +1,38 @@
+import "./academic-sessions.css";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { ArrowLeft, GraduationCap } from "lucide-react";
+import { createClient } from "@/lib/supabase/server";
+import { AcademicSessions } from "./academic-sessions";
+
+export const instant = false;
+
+export default async function AcademicSessionsPage() {
+  const supabase = await createClient();
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError || !user) redirect("/login");
+  const { data: memberships, error: memberError } = await supabase.from("school_memberships")
+    .select("school_id,role").eq("user_id", user.id).eq("status", "active").limit(1);
+  if (memberError) throw new Error("Unable to load your school membership.");
+  if (!memberships?.length) redirect("/onboarding");
+  const membership = memberships[0];
+  const { data: school, error: schoolError } = await supabase.from("schools")
+    .select("id,name").eq("id", membership.school_id).single();
+  if (schoolError || !school) throw new Error("Your school workspace could not be loaded.");
+  const { data: sessions, error: sessionsError } = await supabase.from("academic_sessions")
+    .select("id,name,starts_on,ends_on,is_current").eq("school_id", school.id)
+    .order("starts_on", { ascending: false, nullsFirst: false });
+  if (sessionsError) throw new Error("Unable to load academic sessions.");
+
+  return <main className="academic-shell">
+    <header className="academic-topbar"><Link href="/workspace"><ArrowLeft size={17}/> Back to workspace</Link><span><GraduationCap size={19}/> SchoolPilot NG</span></header>
+    <div className="academic-content">
+      <p className="academic-eyebrow">SCHOOL SETUP / ACADEMICS</p>
+      <h1>Academic sessions</h1>
+      <p className="academic-intro">Manage the school years and terms used to organise classes and academic records.</p>
+      <div className="academic-school-tag">{school.name}</div>
+      <AcademicSessions schoolId={school.id} initialSessions={sessions || []}/>
+      <p className="academic-security-note">Changes are restricted to authorised members of this school by Supabase Row Level Security.</p>
+    </div>
+  </main>;
+}
