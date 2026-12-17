@@ -90,3 +90,10 @@
 - [x] School-configurable education levels and display ordering
 - [x] Associate classes with levels, departments and academic years
 - [x] Assign subjects to classes with academic-year consistency
+
+## Teacher responsibilities — 2026-12-17
+- [x] Assign active staff to class-subject offerings
+- [x] Prevent cross-school staff/class-subject references with composite foreign keys
+- [x] Restrict assignment management to proprietor, principal, administrator and HR roles
+- [x] Enforce active staff status in the database, not only in the browser
+- [ ] End-to-end test with real staff, classes and subject records

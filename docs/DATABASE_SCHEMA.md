@@ -38,3 +38,9 @@ Student and parent contact details, health/safeguarding notes, financial records
 - `classes`: retains the existing free-text level for compatibility and adds optional normalized education-level and department references. Composite foreign keys enforce same-school references.
 - `class_subjects`: maps subjects to classes, optionally for an academic year. Each class/subject pair can be assigned once; a trigger aligns the assignment year with the class year when the class is year-specific.
 - RLS lets active school members read these structures. Only proprietor, principal and administrator roles can create, update or delete departments, levels and subject assignments. Existing class and subject role policies continue to apply.
+
+## Teacher responsibilities
+- `teacher_subject_assignments` links one staff record to a class-subject offering; a staff member may have multiple teaching responsibilities, and an offering may have multiple assigned staff.
+- Composite foreign keys enforce school consistency for both references. A unique constraint prevents duplicate links for the same staff member and offering.
+- RLS permits active school members to read assignments; proprietor, principal, administrator and HR Officer roles manage them.
+- A database trigger validates that the referenced staff member is active when an assignment is created or changed.

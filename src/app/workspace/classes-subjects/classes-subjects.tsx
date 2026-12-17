@@ -46,6 +46,7 @@ export function ClassesSubjects({schoolId,canManage,initialClasses,initialSubjec
   clearMessages();try{const db=createClient();const {error}=await db.from(table).delete().eq("id",id).eq("school_id",schoolId);if(error)throw error;setSuccess("Record deleted.");router.refresh();}
   catch(x){setError(x instanceof Error?x.message:"Could not delete this record.");}
  }
+ const selectedAssignClass=initialClasses.find(x=>x.id===assignClass);
  const heading=(icon:React.ReactNode,title:string,description:string)=><div className="academic-panel-heading"><span className="academic-icon">{icon}</span><div><h2>{title}</h2><p>{description}</p></div></div>;
  const messages=<>{error&&<p className="academic-error" role="alert">{error}</p>}{success&&<p className="academic-success" role="status">{success}</p>}</>;
  const submit=(label:string)=><button className="academic-submit" disabled={busy}><Plus size={15}/>{busy?"Saving…":label}</button>;
@@ -93,9 +94,9 @@ export function ClassesSubjects({schoolId,canManage,initialClasses,initialSubjec
   <section className="academic-panel">
    {heading(<Link2 size={19}/>,"Assign subjects to classes", "Select which subjects are taught in each class and academic year.")}
    {canManage&&<form className="academic-term-form" onSubmit={e=>save(e,"class_subjects")}>
-    <label className="academic-form">Class<select required value={assignClass} onChange={e=>setAssignClass(e.target.value)}><option value="">Choose class</option>{initialClasses.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
+    <label className="academic-form">Class<select required value={assignClass} onChange={e=>{const id=e.target.value;setAssignClass(id);const selected=initialClasses.find(x=>x.id===id);setAssignSession(selected?.academic_session_id||sessions.find(x=>x.is_current)?.id||"");}}><option value="">Choose class</option>{initialClasses.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
     <label className="academic-form">Subject<select required value={assignSubject} onChange={e=>setAssignSubject(e.target.value)}><option value="">Choose subject</option>{initialSubjects.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
-    <label className="academic-form">Academic year<select value={assignSession} onChange={e=>setAssignSession(e.target.value)}><option value="">All years / not specified</option>{sessions.map(x=><option key={x.id} value={x.id}>{x.name}{x.is_current?" (Current)":""}</option>)}</select></label>
+    <label className="academic-form">Academic year<select value={assignSession} disabled={!!selectedAssignClass?.academic_session_id} onChange={e=>setAssignSession(e.target.value)}><option value="">All years / not specified</option>{sessions.map(x=><option key={x.id} value={x.id}>{x.name}{x.is_current?" (Current)":""}</option>)}</select></label>
     {submit("Assign subject")}
    </form>}
    <div className="academic-session-list" style={{marginTop:18}}>{assignments.length?assignments.map(x=><article className="academic-session-row" key={x.id}><div><b>{x.class_name} — {x.subject_name}</b><small>{x.session_name}</small></div>{canManage&&<button type="button" className="academic-delete" onClick={()=>remove("class_subjects",x.id,`${x.class_name} — ${x.subject_name}`)} title="Remove assignment"><X size={15}/></button>}</article>):<div className="academic-empty"><Link2 size={24}/><b>No subject assignments yet</b><span>Assignments will appear here after you add them.</span></div>}</div>

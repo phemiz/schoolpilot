@@ -103,3 +103,13 @@
 - Rebuilt the Classes & Subjects page to manage departments, levels, classes, subjects and class-subject assignments. Read-only roles see the academic structure without write controls.
 - No sample departments, levels, classes, subjects, or assignments were inserted. Existing class, subject and student counts were zero before this migration.
 - TypeScript, ESLint and Next.js production build passed.
+
+## 2026-12-17 — Teacher responsibilities
+- Added `teacher_subject_assignments` to link a school's staff records to its class-subject offerings.
+- Composite foreign keys enforce that both the staff member and class-subject offering belong to the same school; duplicate teacher/offering links are prevented.
+- Enabled RLS. Active school members can read assignment records; proprietor, principal, administrator and HR Officer roles can manage them.
+- Added a database trigger that rejects assignments to staff whose employment status is not active. The UI also filters inactive staff, but the database remains authoritative.
+- Added the Teacher responsibilities section to Classes & Subjects, including assignment and removal controls and labels for teacher, staff number, class, subject and academic year.
+- Selecting a class with a fixed academic year now automatically selects that year for its subject assignment and locks the year selector.
+- No staff, class, subject or teacher-assignment records were fabricated or inserted.
+- End-to-end verification with real school records remains pending.
