@@ -132,4 +132,6 @@
 - Only valid rows can be selected for import; the user must explicitly confirm the import. Invalid rows are excluded and their issues are shown in the preview.
 - Uses one Supabase insert batch for the valid rows, with school_id scoped to the current tenant. Existing RLS and database constraints remain authoritative; a database constraint failure rejects the batch.
 - No student records were created or changed during implementation.
-- TypeScript, ESLint, production build and diff checks are being run before commit.
+- Verification passed: `npx tsc --noEmit`, `npm run lint`, `npm run build` and `git diff --check`. The build includes the dynamic `/workspace/students` route.
+- Committed as `fcf68f3` (`Add validated bulk student CSV import`) and pushed successfully to `phemiz/schoolpilot` main.
+- Vercel lookup found no project linked to this repository in the connected Vercel workspace, so no deployment was created or claimed.
