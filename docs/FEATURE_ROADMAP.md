@@ -85,3 +85,8 @@
 - [x] Terms linked to academic years, configurable term name/order/date ranges
 - [x] Current-term selection also selects its parent academic year
 - [x] Academic term CRUD and school-scoped RLS
+
+- [x] School-configurable academic departments
+- [x] School-configurable education levels and display ordering
+- [x] Associate classes with levels, departments and academic years
+- [x] Assign subjects to classes with academic-year consistency

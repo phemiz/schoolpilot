@@ -30,3 +30,11 @@ Student and parent contact details, health/safeguarding notes, financial records
 - `academic_terms` belongs to one session and school; term order and name are unique within that academic year. Terms support date ranges and one current term per school.
 - Composite foreign keys prevent a term from referencing another school's session. A database trigger validates term dates against the linked session.
 - RLS allows active school members to read terms; proprietor, principal and administrator memberships manage them. Current-period selector functions run as SECURITY INVOKER and remain subject to RLS.
+
+
+## Departments, education levels, classes and subject assignments
+- `academic_departments`: optional school-defined divisions such as Sciences, Arts, or Commercial; names and optional codes are unique within each school.
+- `education_levels`: school-configurable levels (for example Early Years, Primary, Junior Secondary, Senior Secondary) with display ordering; no national structure is forced.
+- `classes`: retains the existing free-text level for compatibility and adds optional normalized education-level and department references. Composite foreign keys enforce same-school references.
+- `class_subjects`: maps subjects to classes, optionally for an academic year. Each class/subject pair can be assigned once; a trigger aligns the assignment year with the class year when the class is year-specific.
+- RLS lets active school members read these structures. Only proprietor, principal and administrator roles can create, update or delete departments, levels and subject assignments. Existing class and subject role policies continue to apply.

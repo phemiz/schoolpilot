@@ -94,3 +94,12 @@
 - Verified database migration history, terms table existence, RLS enabled, two term policies and both selector functions. Existing academic session and term counts remain zero; no school records were seeded.
 - ESLint, TypeScript and Next.js production build passed. Build includes the dynamic `/workspace/academic-sessions` route.
 - Committed as `9b1f771` and pushed to `phemiz/schoolpilot` main; Vercel production deployment status still needs confirmation.
+
+## 2026-12-17 — Departments, levels, classes and subject assignments
+- Added school-scoped `academic_departments` and `education_levels` tables with normalized unique names/codes and ordered education levels.
+- Extended classes with optional education-level and department references; composite school-scoped foreign keys prevent cross-tenant references while preserving the previous free-text level field for compatibility.
+- Added `class_subjects` mapping so a subject can be assigned to each class. A database trigger aligns the assignment year with a year-specific class and rejects mismatches.
+- Enabled RLS and explicit authenticated grants. Active members can read; proprietor, principal and administrator roles manage departments, levels and assignments.
+- Rebuilt the Classes & Subjects page to manage departments, levels, classes, subjects and class-subject assignments. Read-only roles see the academic structure without write controls.
+- No sample departments, levels, classes, subjects, or assignments were inserted. Existing class, subject and student counts were zero before this migration.
+- TypeScript, ESLint and Next.js production build passed.
