@@ -1,4 +1,5 @@
 import "./academic-sessions.css";
+import { connection } from "next/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, GraduationCap } from "lucide-react";
@@ -8,6 +9,7 @@ import { AcademicSessions } from "./academic-sessions";
 export const instant = false;
 
 export default async function AcademicSessionsPage() {
+  await connection();
   const supabase = await createClient();
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) redirect("/login");

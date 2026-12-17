@@ -1,4 +1,5 @@
 import "../academic-sessions/academic-sessions.css";
+import { connection } from "next/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, BookOpen } from "lucide-react";
@@ -6,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ClassesSubjects } from "./classes-subjects";
 export const instant = false;
 export default async function ClassesSubjectsPage() {
+  await connection();
  const db=await createClient(); const {data:{user},error:ae}=await db.auth.getUser(); if(ae||!user) redirect("/login");
  const {data:ms,error:me}=await db.from("school_memberships").select("school_id").eq("user_id",user.id).eq("status","active").limit(1);
  if(me) throw new Error("Unable to load your school membership."); if(!ms?.length) redirect("/onboarding");

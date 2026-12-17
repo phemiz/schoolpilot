@@ -1,10 +1,12 @@
 import "./workspace.css";
+import { connection } from "next/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { BookOpen,CalendarDays,ClipboardCheck,GraduationCap,LogOut,Users,Wallet,Building2,ShieldCheck,Settings as SettingsIcon } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 export const instant=false;
 export default async function WorkspacePage(){
+  await connection();
  const db=await createClient();const {data:{user},error:ae}=await db.auth.getUser();if(ae||!user)redirect("/login");
  const {data:ms,error:me}=await db.from("school_memberships").select("school_id,role").eq("user_id",user.id).eq("status","active").limit(1);if(me)throw new Error("Unable to load your school membership.");if(!ms?.length)redirect("/onboarding");
  const m=ms[0];const {data:s,error:se}=await db.from("schools").select("id,name,slug,status,country_code,timezone").eq("id",m.school_id).single();if(se||!s)throw new Error("Your school workspace could not be loaded.");
