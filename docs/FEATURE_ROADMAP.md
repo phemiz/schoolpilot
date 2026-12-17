@@ -97,3 +97,14 @@
 - [x] Restrict assignment management to proprietor, principal, administrator and HR roles
 - [x] Enforce active staff status in the database, not only in the browser
 - [ ] End-to-end test with real staff, classes and subject records
+
+## Student enrolment and class allocation — 2026-12-17
+- [x] Register students with a school-unique admission number
+- [x] Allocate a class during enrolment or leave unassigned
+- [x] Reallocate existing students to another class
+- [x] Track active, withdrawn, graduated and suspended statuses
+- [x] Search and filter the student register
+- [x] Preserve historical records instead of offering destructive deletion in the register
+- [ ] Add bulk enrolment import with downloadable CSV template and validation preview
+- [ ] Add student profile details, guardian contacts and emergency information
+- [ ] Add promotion workflows between academic sessions/classes

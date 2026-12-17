@@ -44,3 +44,9 @@ Student and parent contact details, health/safeguarding notes, financial records
 - Composite foreign keys enforce school consistency for both references. A unique constraint prevents duplicate links for the same staff member and offering.
 - RLS permits active school members to read assignments; proprietor, principal, administrator and HR Officer roles manage them.
 - A database trigger validates that the referenced staff member is active when an assignment is created or changed.
+
+## Student enrolment
+- Student admission numbers are unique within each school.
+- Student class and branch references are constrained to the same school by composite foreign keys.
+- Allowed student statuses are `active`, `withdrawn`, `graduated` and `suspended`.
+- Student register access is controlled by RLS; proprietor, principal and administrator roles manage enrolment records, while authorised teachers and HR Officers have read access under the existing policy.

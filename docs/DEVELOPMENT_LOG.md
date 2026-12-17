@@ -113,3 +113,13 @@
 - Selecting a class with a fixed academic year now automatically selects that year for its subject assignment and locks the year selector.
 - No staff, class, subject or teacher-assignment records were fabricated or inserted.
 - End-to-end verification with real school records remains pending.
+
+## 2026-12-17 — Student enrolment and class allocation improvements
+- Reviewed the existing student register and database constraints before extending it.
+- Retained school-scoped unique admission numbers and the existing status check values: active, withdrawn, graduated and suspended.
+- Added student search by name/admission number, class and status filters, and summary counts.
+- Added inline class reallocation and enrolment-status updates for authorised school managers.
+- Restricted enrolment creation and record updates in the UI to proprietor, principal and administrator roles; Supabase RLS remains authoritative.
+- Removed the destructive delete action from the student register UI. Historical student records should be retained and managed through their status.
+- Improved duplicate admission-number and stale class selection error messages.
+- No student records were created or changed as part of this implementation.
