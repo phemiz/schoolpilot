@@ -123,3 +123,13 @@
 - Removed the destructive delete action from the student register UI. Historical student records should be retained and managed through their status.
 - Improved duplicate admission-number and stale class selection error messages.
 - No student records were created or changed as part of this implementation.
+
+
+## 2026-12-17 — Bulk student enrolment
+- Added a downloadable CSV template with required admission number, first name and last name columns plus optional date of birth and class name.
+- Added a quoted-field-aware CSV parser, UTF-8 BOM handling, file size and 500-row limits, and clear required-header validation.
+- Added a validation preview that checks required values, name lengths, date format, duplicate admission numbers within the file and existing school records, and exact class-name matches.
+- Only valid rows can be selected for import; the user must explicitly confirm the import. Invalid rows are excluded and their issues are shown in the preview.
+- Uses one Supabase insert batch for the valid rows, with school_id scoped to the current tenant. Existing RLS and database constraints remain authoritative; a database constraint failure rejects the batch.
+- No student records were created or changed during implementation.
+- TypeScript, ESLint, production build and diff checks are being run before commit.

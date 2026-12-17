@@ -72,7 +72,7 @@
 - [x] Branch management (create, list and delete)
 - [ ] Enable Supabase Auth leaked-password protection and review multiple permissive SELECT policies
 
-## Attendance implementation — 2026-12-17
+## Attendance implementation ï¿½ 2026-12-17
 - [x] School-scoped student attendance register (present, absent, late, excused)
 - [x] Staff attendance register with check-in and check-out times
 - [x] Per-person, per-day uniqueness to prevent duplicate attendance rows
@@ -105,6 +105,8 @@
 - [x] Track active, withdrawn, graduated and suspended statuses
 - [x] Search and filter the student register
 - [x] Preserve historical records instead of offering destructive deletion in the register
-- [ ] Add bulk enrolment import with downloadable CSV template and validation preview
+- [x] Bulk enrolment import with downloadable CSV template, validation preview and duplicate detection
 - [ ] Add student profile details, guardian contacts and emergency information
 - [ ] Add promotion workflows between academic sessions/classes
+
+- [x] Bulk student enrolment from CSV with downloadable template, row validation preview, duplicate detection and class-name matching
