@@ -1,4 +1,4 @@
-﻿# Development Log
+# Development Log
 
 ## 2026-12-16
 - Created a clean project at `C:\\Users\\pHeMiZ\\schoolpilot-ng`.
@@ -135,3 +135,9 @@
 - Verification passed: `npx tsc --noEmit`, `npm run lint`, `npm run build` and `git diff --check`. The build includes the dynamic `/workspace/students` route.
 - Committed as `fcf68f3` (`Add validated bulk student CSV import`) and pushed successfully to `phemiz/schoolpilot` main.
 - Vercel lookup found no project linked to this repository in the connected Vercel workspace, so no deployment was created or claimed.
+
+## 2026-12-19 — Student profiles and guardian contacts
+- Added administrator-only student profile route, student details summary, guardian contact CRUD, primary contact designation, emergency and authorised pick-up flags.
+- Applied student_guardian_contact_integrity migration to correct email validation and maintain contact update timestamps.
+- Guardian records remain separated from the general register and are protected by database RLS.
+- No actual guardian or student personal data was inserted.

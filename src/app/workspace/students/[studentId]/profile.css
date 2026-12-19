@@ -1,0 +1,26 @@
+.student-profile-panel { margin-bottom:18px; }
+.student-profile-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:18px; }
+.student-profile-grid > div { display:grid; gap:5px; padding:12px; border:1px solid var(--border,#e5e7eb); border-radius:10px; min-width:0; }
+.student-profile-grid span { font-size:11px; opacity:.68; }
+.student-profile-grid b { font-size:14px; overflow-wrap:anywhere; text-transform:capitalize; }
+.guardian-manager { display:grid; gap:18px; }
+.guardian-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.guardian-card { border:1px solid var(--border,#e5e7eb); border-radius:12px; padding:14px; min-width:0; }
+.guardian-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.guardian-card-head > div { display:grid; gap:3px; }
+.guardian-card-head > div span { font-size:12px; opacity:.7; }
+.guardian-primary,.guardian-card p,.guardian-flags span { display:inline-flex; align-items:center; gap:5px; font-size:12px; }
+.guardian-primary { color:#17663a; white-space:nowrap; }
+.guardian-card p { margin:12px 0 0; overflow-wrap:anywhere; }
+.guardian-flags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.guardian-flags span { border-radius:20px; background:var(--muted,#f1f5f9); padding:5px 8px; }
+.guardian-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.guardian-actions button { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--border,#d1d5db); border-radius:8px; padding:7px 9px; background:transparent; color:inherit; font:inherit; font-size:11px; cursor:pointer; }
+.guardian-actions button:disabled { opacity:.5; cursor:not-allowed; }
+.guardian-actions .guardian-remove { color:#a33a32; }
+.guardian-add-panel { border-top:1px solid var(--border,#e5e7eb); padding-top:16px; }
+.guardian-add-panel h3 { display:flex; align-items:center; gap:7px; margin:0 0 14px; font-size:15px; }
+.guardian-checks { display:grid; gap:9px; margin:16px 0; }
+.guardian-checks label { display:flex; align-items:center; gap:9px; font-size:13px; }
+.guardian-checks input { width:16px; height:16px; }
+@media(max-width:560px) { .student-profile-grid,.guardian-list { grid-template-columns:1fr; } }

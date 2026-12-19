@@ -110,3 +110,8 @@
 - [ ] Add promotion workflows between academic sessions/classes
 
 - [x] Bulk student enrolment from CSV with downloadable template, row validation preview, duplicate detection and class-name matching
+
+## Student profiles and guardian contacts
+- Added a school-scoped student profile with enrolment details and restricted parent/guardian contact management.
+- Supports primary guardian, emergency contact and authorised pick-up flags; confirm permissions with guardians before enabling pick-up authorisation.
+- Guardian contact data is stored separately and protected by role-based RLS.

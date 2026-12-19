@@ -60,3 +60,6 @@
   .student-import-summary b { font-size:18px; }
   .student-import-summary span { font-size:10px; }
 }
+
+.student-profile-link { color:inherit; text-decoration:none; }
+.student-profile-link:hover { text-decoration:underline; }

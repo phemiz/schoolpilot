@@ -2,6 +2,7 @@
 
 import { ChangeEvent, FormEvent, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { GraduationCap, Plus, Search, Save, UserCheck, UserX, BookOpen, FileDown, Upload, FileSpreadsheet, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -324,7 +325,7 @@ function StudentRecordRow({ student, schoolId, canManage, classes }: {
   const changed = classId !== (student.class_id || "") || status !== student.status;
   return <article className="student-record">
     <div className="student-record-heading">
-      <div><b>{student.last_name}, {student.first_name}</b><small>{student.admission_number}{student.date_of_birth ? " · DOB " + student.date_of_birth : ""}</small></div>
+      <div><Link className="student-profile-link" href={`/workspace/students/${student.id}`}><b>{student.last_name}, {student.first_name}</b></Link><small>{student.admission_number}{student.date_of_birth ? " · DOB " + student.date_of_birth : ""}</small></div>
       <span className={"student-status student-status-" + student.status}>{statusLabels[student.status]}</span>
     </div>
     {canManage ? <form className="student-allocation-form" onSubmit={save}>

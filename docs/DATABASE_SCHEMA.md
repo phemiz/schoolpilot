@@ -50,3 +50,9 @@ Student and parent contact details, health/safeguarding notes, financial records
 - Student class and branch references are constrained to the same school by composite foreign keys.
 - Allowed student statuses are `active`, `withdrawn`, `graduated` and `suspended`.
 - Student register access is controlled by RLS; proprietor, principal and administrator roles manage enrolment records, while authorised teachers and HR Officers have read access under the existing policy.
+
+## Student guardian contacts
+- student_guardians stores parent/guardian names, relationship, phone, optional email, primary contact, emergency contact and authorised pick-up flags separately from the main student register.
+- Composite foreign key enforces that a guardian contact and student belong to the same school; deleting a student removes dependent contact rows.
+- RLS restricts all guardian-contact operations to active proprietor, principal and administrator memberships. Guardian details are not loaded in the general student list.
+- A partial unique index permits one primary guardian per student; a trigger maintains updated_at.
