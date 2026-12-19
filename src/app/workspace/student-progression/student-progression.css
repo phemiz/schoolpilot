@@ -1,0 +1,34 @@
+.progression-layout { grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr); align-items:start; }
+.progression-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px; }
+.progression-form-grid label,.progression-notes-label { display:grid; gap:7px; font-size:12px; font-weight:600; }
+.progression-form-grid select,.progression-notes-label textarea { width:100%; min-width:0; padding:11px; border:1px solid var(--border,#d1d5db); border-radius:9px; background:transparent; color:inherit; font:inherit; font-size:13px; }
+.progression-form-grid select:disabled { opacity:.55; }
+.progression-candidate-box { margin-top:16px; border:1px solid var(--border,#e5e7eb); border-radius:11px; padding:12px; }
+.progression-candidate-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.progression-candidate-heading>div { display:grid; gap:3px; }
+.progression-candidate-heading b { font-size:13px; }
+.progression-candidate-heading span,.progression-candidate-heading label { font-size:11px; opacity:.75; }
+.progression-candidate-heading label { display:flex; align-items:center; gap:6px; }
+.progression-student-list { display:grid; max-height:260px; overflow:auto; margin-top:10px; }
+.progression-student-row { display:flex; align-items:center; gap:10px; padding:9px 2px; border-top:1px solid var(--border,#e5e7eb); cursor:pointer; }
+.progression-student-row>span { display:grid; gap:3px; }
+.progression-student-row b { font-size:12px; }
+.progression-student-row small { font-size:10px; opacity:.7; }
+.progression-selected-count { margin:9px 0 0; font-size:11px; font-weight:700; }
+.progression-outcomes { display:grid; gap:9px; margin:18px 0 14px; }
+.progression-outcomes> b { font-size:12px; }
+.progression-outcome-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.progression-outcome { display:flex; align-items:flex-start; gap:8px; text-align:left; padding:10px; border:1px solid var(--border,#d1d5db); border-radius:10px; background:transparent; color:inherit; cursor:pointer; }
+.progression-outcome.selected { border-color:var(--primary,#2563eb); background:var(--muted,#eff6ff); }
+.progression-outcome>span { display:grid; gap:4px; }
+.progression-outcome b { font-size:11px; }
+.progression-outcome small { font-size:10px; line-height:1.35; opacity:.7; }
+.progression-notes-label { margin-top:14px; }
+.progression-history-list { display:grid; gap:9px; max-height:680px; overflow:auto; }
+.progression-history-item { padding:12px; border:1px solid var(--border,#e5e7eb); border-radius:10px; display:grid; gap:5px; }
+.progression-history-top { display:flex; justify-content:space-between; gap:8px; }
+.progression-history-top b { font-size:12px; text-transform:capitalize; }
+.progression-history-top time,.progression-history-item small { font-size:10px; opacity:.7; }
+.progression-history-item p { margin:0; font-size:12px; }
+@media(max-width:760px){.progression-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.progression-form-grid{grid-template-columns:minmax(0,1fr)}.progression-outcome-options{grid-template-columns:minmax(0,1fr)}}

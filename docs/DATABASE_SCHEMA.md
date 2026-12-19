@@ -62,3 +62,11 @@ Student and parent contact details, health/safeguarding notes, financial records
 - Private student-documents bucket accepts PDF, JPEG, PNG and WebP files up to 5 MB. Browser uploads use random object names under {school_id}/{student_id}/ and never expose public URLs.
 - Storage and metadata RLS restrict read, upload and delete operations to proprietor, principal and administrator memberships for the same school.
 - The UI issues 60-second signed URLs only after authenticated access checks. Metadata includes category, original name, MIME type, file size, notes and uploader.
+
+
+## Student progression history
+- `student_progression_history` stores an immutable school-scoped record of each promotion, repetition or graduation decision, including source/target academic sessions, source/destination classes, optional notes, operator and timestamp.
+- A unique constraint permits one progression decision per student for a target academic session. Composite foreign keys prevent cross-school references.
+- RLS restricts history reads and inserts to proprietor, principal and administrator memberships. No update or delete policy is provided.
+- `process_student_progression` is a SECURITY INVOKER database function. It validates the user's school role, selected students, source session, destination class/session and duplicate processing, then records history and updates student placement/status in one transaction.
+- Graduates retain their student record, receive `graduated` status and have no active class allocation. Promoted/repeated students remain `active` in a class attached to the next session.

@@ -147,3 +147,11 @@
 - Added authenticated administrator-only upload, list, short-lived signed URL access and deletion UI to student profiles.
 - Restricted allowed MIME types and 5 MB file size at both bucket and client validation.
 - No student documents or personal records were uploaded during development.
+
+
+## 2026-12-19 — Student progression management
+- Added `student_progression_history` with immutable decision records and school-safe composite foreign keys.
+- Added an invoker-security database function that validates student eligibility and target class/session, records the decision and updates class/status atomically.
+- Added administrator-facing student progression screen for promotion, repetition and graduation, with student selection and recent decision history.
+- Added navigation from the school workspace and documented the new module.
+- No student records were created or changed during development.

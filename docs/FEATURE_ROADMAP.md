@@ -120,3 +120,10 @@
 - Added secure upload, listing, short-lived access and deletion for student admission documents.
 - Supported files: PDF, JPEG, PNG and WebP, maximum 5 MB. Categories include passport photo, birth certificate, previous school record, transfer certificate and other.
 - Private bucket and school-scoped RLS prevent public access and cross-school access.
+
+
+## Student promotion, repetition and graduation
+- Added batch processing by source academic session and class, with student selection and destination class/session.
+- Supports promotion, repetition into a corresponding class in the next session, and graduation without deleting the student record.
+- Every decision is recorded in a school-scoped history with notes, actor and timestamp; duplicate processing into the same target session is blocked.
+- The database validates and commits each batch atomically under existing school role policies.
