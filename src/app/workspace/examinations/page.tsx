@@ -27,7 +27,7 @@ export default async function ExaminationsPage() {
     db.from("academic_terms").select("id,name,academic_session_id,term_number").eq("school_id",schoolId).order("term_number"),
     db.from("classes").select("id,name,academic_session_id").eq("school_id",schoolId).order("name"),
     db.from("class_subjects").select("id,class_id,academic_session_id,subjects(name,code)").eq("school_id",schoolId),
-    db.from("students").select("id,class_id,admission_number,first_name,last_name,status").eq("school_id",schoolId).eq("status","active").order("last_name").limit(5000),
+    db.from("students").select("id,class_id,admission_number,first_name,last_name,status").eq("school_id",schoolId).order("last_name").limit(5000),
     db.from("assessment_periods").select("id,title,status,academic_session_id,academic_term_id,class_id,grading_scale_id,published_at").eq("school_id",schoolId).order("created_at",{ascending:false}).limit(100),
     db.from("assessment_components").select("id,assessment_period_id,class_subject_id,name,maximum_score,sort_order").eq("school_id",schoolId).order("sort_order"),
     db.from("assessment_scores").select("id,assessment_component_id,student_id,score,notes").eq("school_id",schoolId).limit(20000),
@@ -48,7 +48,7 @@ export default async function ExaminationsPage() {
       <h1>Examinations &amp; report cards</h1>
       <p className="academic-intro">Set up term assessments, enter continuous assessment and examination scores, configure grading bands and publish locked results.</p>
       <div className="academic-school-tag">{school.data.name}</div>
-      <ExaminationsManager schoolId={schoolId} sessions={sessions.data||[]} terms={terms.data||[]} classes={classes.data||[]} offerings={offeringRows} students={students.data||[]} periods={periodRows} components={components.data||[]} scores={scores.data||[]} scales={scales.data||[]} bands={bands.data||[]}/>
+      <ExaminationsManager schoolName={school.data.name} schoolId={schoolId} sessions={sessions.data||[]} terms={terms.data||[]} classes={classes.data||[]} offerings={offeringRows} students={students.data||[]} periods={periodRows} components={components.data||[]} scores={scores.data||[]} scales={scales.data||[]} bands={bands.data||[]}/>
     </div>
   </main>;
 }

@@ -167,3 +167,12 @@
 - Initial module supports assessment setup, component score entry, grade display and publication. Consolidated subject totals, attendance/psychomotor/affective domains, parent/student result access and printable report-card layouts remain planned enhancements.
 
 - Current assessment screens are administrator-only. The database policies already permit assigned teachers to enter and read scores for their assigned class subjects, but the dedicated teacher-facing score-entry screen remains a follow-up item.
+
+
+## Consolidated results and printable report cards
+- Published assessments now produce consolidated subject totals by summing the configured components and their maximum scores.
+- Subject percentages and grades are calculated against the assessment's school-selected grading bands. Overall percentage and grade use the sum of all subject component scores and maxima.
+- Class positions use overall percentage; tied percentages share the same competition rank. Incomplete records are marked Pending and are excluded from ranking until every component has a score.
+- Administrators can select an individual student report card and print it or use the browser's Save as PDF option. The report includes school, student, class, session, term, subject totals, grade, remark, overall result and signature lines.
+- Totals and positions are derived from the published source scores at display time; they are not stored as independently editable figures. The print layout is an initial academic result sheet, not yet a full branded report with attendance, affective/psychomotor ratings or fee balances.
+- For historical class membership, report rosters include students currently in the assessment class and any students with recorded scores in that assessment, including students who have since changed class or status.

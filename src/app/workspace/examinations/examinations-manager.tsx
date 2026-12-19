@@ -3,6 +3,7 @@ import { useMemo,useState } from "react";
 import { useRouter } from "next/navigation";
 import { Award,BookOpen,CheckCircle2,ClipboardList,LockKeyhole,Plus,Save,ShieldCheck,AlertTriangle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { PublishedResults } from "./published-results";
 
 type Session={id:string;name:string;is_current:boolean};
 type Term={id:string;name:string;academic_session_id:string;term_number:number};
@@ -15,8 +16,8 @@ type Score={id:string;assessment_component_id:string;student_id:string;score:num
 type Scale={id:string;name:string;is_default:boolean};
 type Band={id:string;grading_scale_id:string;grade:string;minimum_score:number;maximum_score:number;remark:string;sort_order:number};
 
-export function ExaminationsManager({schoolId,sessions,terms,classes,offerings,students,periods,components,scores,scales,bands}:{
- schoolId:string;sessions:Session[];terms:Term[];classes:Cl[];offerings:Offering[];students:Student[];periods:Period[];components:Component[];scores:Score[];scales:Scale[];bands:Band[];
+export function ExaminationsManager({schoolId,schoolName,sessions,terms,classes,offerings,students,periods,components,scores,scales,bands}:{
+ schoolId:string;schoolName:string;sessions:Session[];terms:Term[];classes:Cl[];offerings:Offering[];students:Student[];periods:Period[];components:Component[];scores:Score[];scales:Scale[];bands:Band[];
 }) {
  const router=useRouter();
  const [sessionId,setSessionId]=useState(sessions.find(x=>x.is_current)?.id||"");
@@ -30,7 +31,9 @@ export function ExaminationsManager({schoolId,sessions,terms,classes,offerings,s
  const selectedPeriod=periods.find(x=>x.id===activePeriod)||null;
  const selectedComponent=components.find(x=>x.id===activeComponent)||null;
  const currentComponents=components.filter(x=>x.assessment_period_id===activePeriod);
- const currentStudents=useMemo(()=>students.filter(x=>x.class_id===selectedPeriod?.class_id),[students,selectedPeriod]);
+ const currentStudents=useMemo(()=>students.filter(x=>x.class_id===selectedPeriod?.class_id&&x.status==="active"),[students,selectedPeriod]);
+ const reportScoreStudentIds=new Set(scores.filter(x=>currentComponents.some(c=>c.id===x.assessment_component_id)).map(x=>x.student_id));
+ const reportStudents=students.filter(x=>x.class_id===selectedPeriod?.class_id||reportScoreStudentIds.has(x.id));
  const currentTerms=terms.filter(x=>x.academic_session_id===sessionId);
  const currentClasses=classes.filter(x=>x.academic_session_id===sessionId);
  const currentOfferings=offerings.filter(x=>x.class_id===selectedPeriod?.class_id&&(x.academic_session_id===null||x.academic_session_id===selectedPeriod?.academic_session_id));
@@ -130,6 +133,6 @@ export function ExaminationsManager({schoolId,sessions,terms,classes,offerings,s
    {selectedPeriod.status==="draft"&&<button type="button" className="academic-submit examination-publish" onClick={publish} disabled={busy||!currentComponents.length}><ShieldCheck size={15}/> Publish and lock results</button>}
    {selectedPeriod.status==="published"&&<p className="academic-security-note"><LockKeyhole size={14}/> Published scores are locked. Corrections require a controlled revision workflow.</p>}
   </section>}
-  <p className="academic-security-note"><ShieldCheck size={14}/> School-scoped records, server-side score validation and role-based access apply. Database policies reserve score entry for assigned teachers; this screen is currently restricted to school administrators.</p>
+  {selectedPeriod?.status==="published"&&<PublishedResults schoolName={schoolName} periodTitle={selectedPeriod.title} className={selectedPeriod.class_name} sessionName={selectedPeriod.session_name} termName={selectedPeriod.term_name} students={reportStudents} components={currentComponents} scores={scores.filter(x=>currentComponents.some(c=>c.id===x.assessment_component_id))} offerings={currentOfferings} bands={currentBands}/>}  <p className="academic-security-note"><ShieldCheck size={14}/> School-scoped records, server-side score validation and role-based access apply. Database policies reserve score entry for assigned teachers; this screen is currently restricted to school administrators.</p>
  </div>;
 }

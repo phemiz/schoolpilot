@@ -80,3 +80,6 @@ Student and parent contact details, health/safeguarding notes, financial records
 - Assessment components and scores are locked after an administrator publishes the assessment. Published records require a controlled correction/revision workflow.
 - RLS restricts assessment setup and publication to proprietor, principal and administrator roles. Score entry is limited to school administrators and teachers assigned to the relevant class subject.
 - Initial module supports assessment setup, component score entry, grade display and publication. Consolidated subject totals, attendance/psychomotor/affective domains, parent/student result access and printable report-card layouts remain planned enhancements.
+
+
+Published result totals and positions are derived from `assessment_components`, `assessment_scores`, and the selected `grading_scale_bands` at display time. The application does not maintain a second editable copy of totals. Incomplete students are not ranked until every component has a score.

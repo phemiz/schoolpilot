@@ -139,3 +139,8 @@
 - [ ] Add attendance, affective and psychomotor domains
 - [ ] Build printable report cards and parent/student result access
 - [ ] Teacher-facing score-entry screen for assigned class subjects
+
+- [x] Consolidate published component scores into subject and overall totals, grades and class positions
+- [x] Provide an individual printable report card / browser Save as PDF layout
+- [ ] Add attendance, affective and psychomotor domains to the report card
+- [ ] Add parent/student result access and controlled result corrections
