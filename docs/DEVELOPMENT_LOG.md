@@ -176,3 +176,11 @@
 - Administrators can select an individual student report card and print it or use the browser's Save as PDF option. The report includes school, student, class, session, term, subject totals, grade, remark, overall result and signature lines.
 - Totals and positions are derived from the published source scores at display time; they are not stored as independently editable figures. The print layout is an initial academic result sheet, not yet a full branded report with attendance, affective/psychomotor ratings or fee balances.
 - For historical class membership, report rosters include students currently in the assessment class and any students with recorded scores in that assessment, including students who have since changed class or status.
+
+
+## 2026-12-19 — Teacher-facing score entry
+- Added a dedicated teacher route at `/workspace/teacher-results`; teachers can see draft assessments for their assigned class subjects, select a component, enter scores for active students in that class and save them in bulk.
+- Reuses the existing score validation, assignment-aware RLS insert/update rules and published-assessment lock. The teacher page does not expose assessment setup, grading-scale management or publishing controls.
+- Added a staff self-profile SELECT policy so a signed-in teacher can resolve only their own linked staff record. Tightened student SELECT so teachers can read only students in classes connected to their active teaching assignments; school leaders and HR retain their existing school-scoped access.
+- Added a teacher-only workspace shortcut. No student or score records were created or changed during implementation.
+- Account prerequisite: a teacher must have an active `school_memberships` row with role `teacher`, an active staff record whose `profile_id` matches that Auth user, and at least one teacher subject assignment. The current staff register does not yet include an account invitation/linking workflow.
