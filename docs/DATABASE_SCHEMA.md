@@ -70,3 +70,13 @@ Student and parent contact details, health/safeguarding notes, financial records
 - RLS restricts history reads and inserts to proprietor, principal and administrator memberships. No update or delete policy is provided.
 - `process_student_progression` is a SECURITY INVOKER database function. It validates the user's school role, selected students, source session, destination class/session and duplicate processing, then records history and updates student placement/status in one transaction.
 - Graduates retain their student record, receive `graduated` status and have no active class allocation. Promoted/repeated students remain `active` in a class attached to the next session.
+
+
+## Examinations, assessment scores and grading
+- Added school-scoped assessment periods linked to one academic session, term and class. The database validates that all three belong together.
+- Each assessment supports multiple subject components, such as CA 1, CA 2 and Examination, each with its own maximum score.
+- Student scores are checked server-side against the component maximum and the student's active class allocation.
+- Schools can configure their own grading scales and grade bands; no single Nigerian grading policy is hard-coded.
+- Assessment components and scores are locked after an administrator publishes the assessment. Published records require a controlled correction/revision workflow.
+- RLS restricts assessment setup and publication to proprietor, principal and administrator roles. Score entry is limited to school administrators and teachers assigned to the relevant class subject.
+- Initial module supports assessment setup, component score entry, grade display and publication. Consolidated subject totals, attendance/psychomotor/affective domains, parent/student result access and printable report-card layouts remain planned enhancements.

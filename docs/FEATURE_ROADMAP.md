@@ -127,3 +127,15 @@
 - Supports promotion, repetition into a corresponding class in the next session, and graduation without deleting the student record.
 - Every decision is recorded in a school-scoped history with notes, actor and timestamp; duplicate processing into the same target session is blocked.
 - The database validates and commits each batch atomically under existing school role policies.
+
+
+## Examinations and results
+- [x] Create assessment periods by academic session, term and class
+- [x] Configure school-specific grading scales and grade bands
+- [x] Add subject components (CA, examination or school-defined assessment)
+- [x] Enter and validate student scores against component maximums
+- [x] Publish and lock assessment scores
+- [ ] Consolidate component scores into subject totals and class positions
+- [ ] Add attendance, affective and psychomotor domains
+- [ ] Build printable report cards and parent/student result access
+- [ ] Teacher-facing score-entry screen for assigned class subjects

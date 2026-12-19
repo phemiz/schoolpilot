@@ -155,3 +155,15 @@
 - Added administrator-facing student progression screen for promotion, repetition and graduation, with student selection and recent decision history.
 - Added navigation from the school workspace and documented the new module.
 - No student records were created or changed during development.
+
+
+## Examinations, assessment scores and grading
+- Added school-scoped assessment periods linked to one academic session, term and class. The database validates that all three belong together.
+- Each assessment supports multiple subject components, such as CA 1, CA 2 and Examination, each with its own maximum score.
+- Student scores are checked server-side against the component maximum and the student's active class allocation.
+- Schools can configure their own grading scales and grade bands; no single Nigerian grading policy is hard-coded.
+- Assessment components and scores are locked after an administrator publishes the assessment. Published records require a controlled correction/revision workflow.
+- RLS restricts assessment setup and publication to proprietor, principal and administrator roles. Score entry is limited to school administrators and teachers assigned to the relevant class subject.
+- Initial module supports assessment setup, component score entry, grade display and publication. Consolidated subject totals, attendance/psychomotor/affective domains, parent/student result access and printable report-card layouts remain planned enhancements.
+
+- Current assessment screens are administrator-only. The database policies already permit assigned teachers to enter and read scores for their assigned class subjects, but the dedicated teacher-facing score-entry screen remains a follow-up item.
