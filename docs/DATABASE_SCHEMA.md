@@ -44,7 +44,7 @@ Student and parent contact details, health/safeguarding notes, financial records
 - Composite foreign keys enforce school consistency for both references. A unique constraint prevents duplicate links for the same staff member and offering.
 - RLS permits active school members to read assignments; proprietor, principal, administrator and HR Officer roles manage them.
 - A database trigger validates that the referenced staff member is active when an assignment is created or changed.
-- Teachers may read only their own linked staff profile. Teacher score entry requires an active teacher school membership, a staff row whose `profile_id` matches the Auth user, and one or more subject assignments.
+- Teachers may read only their own linked staff profile. Teacher score entry requires an active teacher school membership, an active staff row whose `profile_id` matches the Auth user, and one or more subject assignments. Score read/insert/update policies recheck active employment and draft status where writes occur.
 
 ## Student enrolment
 - Student admission numbers are unique within each school.
