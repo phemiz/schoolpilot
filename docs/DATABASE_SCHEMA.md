@@ -11,6 +11,7 @@ This document describes the planned schema. Apply migrations only after reviewin
 - subjects: subjects offered by a school.
 - students: student records, optionally assigned to a class.
 - staff: staff records linked to profiles when an account exists.
+- staff_invitations: hashed, expiring teacher invitation tokens linked to a school staff record.
 - audit_logs: trace of sensitive administrative actions.
 
 ## Tenant boundary
@@ -45,6 +46,8 @@ Student and parent contact details, health/safeguarding notes, financial records
 - RLS permits active school members to read assignments; proprietor, principal, administrator and HR Officer roles manage them.
 - A database trigger validates that the referenced staff member is active when an assignment is created or changed.
 - Teachers may read only their own linked staff profile. Teacher score entry requires an active teacher school membership, an active staff row whose `profile_id` matches the Auth user, and one or more subject assignments. Score read/insert/update policies recheck active employment and draft status where writes occur.
+- `staff_invitations` stores only a SHA-256 token hash, invited email, staff reference, inviter and expiry; the raw token is shown once to the administrator. RLS permits school leaders/HR to view, create and revoke invitations. Authenticated users receive only the minimum table privileges needed for those operations.
+- `private.accept_staff_invitation` verifies the signed-in Auth user, confirmed email, matching invited email, token hash, expiry, revocation state and active staff record. It links the staff profile, activates/creates the teacher school membership and consumes the invitation in one transaction. Execute is granted only to authenticated users; the function lives in the non-exposed `private` schema.
 
 ## Student enrolment
 - Student admission numbers are unique within each school.
@@ -80,7 +83,7 @@ Student and parent contact details, health/safeguarding notes, financial records
 - Schools can configure their own grading scales and grade bands; no single Nigerian grading policy is hard-coded.
 - Assessment components and scores are locked after an administrator publishes the assessment. Published records require a controlled correction/revision workflow.
 - RLS restricts assessment setup and publication to proprietor, principal and administrator roles. Score entry is limited to school administrators and teachers assigned to the relevant class subject.
-- Initial module supports assessment setup, component score entry, grade display and publication. Consolidated subject totals, attendance/psychomotor/affective domains, parent/student result access and printable report-card layouts remain planned enhancements.
+- The module supports assessment setup, component score entry, grade display, publication, consolidated subject/overall totals, class positions and printable report cards. Attendance/psychomotor/affective domains, parent/student result access and controlled result corrections remain planned enhancements.
 
 
 Published result totals and positions are derived from `assessment_components`, `assessment_scores`, and the selected `grading_scale_bands` at display time. The application does not maintain a second editable copy of totals. Incomplete students are not ranked until every component has a score.

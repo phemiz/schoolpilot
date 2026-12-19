@@ -22,8 +22,9 @@
 - [ ] Academic sessions and terms
 - [ ] Classes and subjects CRUD
 - [ ] Student records CRUD and admission numbers
-- [ ] Staff records CRUD
-- [ ] Role management, invitations and audit trail
+- [x] Staff records CRUD
+- [ ] Role management for non-teacher roles and audit trail
+- [x] Secure teacher invitations and verified account linking
 
 ## Phase 2 — Daily operations
 - Teacher/staff attendance
@@ -62,8 +63,9 @@
 - [ ] School profile editing
 - [ ] Branch management
 - [ ] Student records CRUD and admission numbers
-- [ ] Staff records CRUD
-- [ ] Role management, invitations and audit trail
+- [x] Staff records CRUD
+- [ ] Role management for non-teacher roles and audit trail
+- [x] Secure teacher invitations and verified account linking
 
 - [x] Student records: register, list and delete; unique admission numbers enforced by the database
 - [x] Staff records: register, list and delete; unique staff numbers enforced by the database
@@ -145,3 +147,6 @@
 - [ ] Add attendance, affective and psychomotor domains to the report card
 - [ ] Add parent/student result access and controlled result corrections
 - [x] Add teacher score entry for assigned class subjects with draft-only editing and class-roster restrictions
+- [x] Invite teachers to existing staff records using hashed, seven-day, single-use links
+- [x] Require verified matching email before linking the teacher's Auth account and activating school membership
+- [ ] Add automated invitation email delivery and invitation audit history
