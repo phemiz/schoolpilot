@@ -141,3 +141,9 @@
 - Applied student_guardian_contact_integrity migration to correct email validation and maintain contact update timestamps.
 - Guardian records remain separated from the general register and are protected by database RLS.
 - No actual guardian or student personal data was inserted.
+
+## 2026-12-19 � Student document management
+- Created a private Supabase Storage bucket and student_documents metadata table with school/student integrity constraints.
+- Added authenticated administrator-only upload, list, short-lived signed URL access and deletion UI to student profiles.
+- Restricted allowed MIME types and 5 MB file size at both bucket and client validation.
+- No student documents or personal records were uploaded during development.

@@ -115,3 +115,8 @@
 - Added a school-scoped student profile with enrolment details and restricted parent/guardian contact management.
 - Supports primary guardian, emergency contact and authorised pick-up flags; confirm permissions with guardians before enabling pick-up authorisation.
 - Guardian contact data is stored separately and protected by role-based RLS.
+
+## Student document management
+- Added secure upload, listing, short-lived access and deletion for student admission documents.
+- Supported files: PDF, JPEG, PNG and WebP, maximum 5 MB. Categories include passport photo, birth certificate, previous school record, transfer certificate and other.
+- Private bucket and school-scoped RLS prevent public access and cross-school access.

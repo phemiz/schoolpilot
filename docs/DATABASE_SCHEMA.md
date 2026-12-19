@@ -56,3 +56,9 @@ Student and parent contact details, health/safeguarding notes, financial records
 - Composite foreign key enforces that a guardian contact and student belong to the same school; deleting a student removes dependent contact rows.
 - RLS restricts all guardian-contact operations to active proprietor, principal and administrator memberships. Guardian details are not loaded in the general student list.
 - A partial unique index permits one primary guardian per student; a trigger maintains updated_at.
+
+## Student document storage
+- student_documents records metadata and a private Storage object path for each admission document. Composite foreign keys ensure the student and school match.
+- Private student-documents bucket accepts PDF, JPEG, PNG and WebP files up to 5 MB. Browser uploads use random object names under {school_id}/{student_id}/ and never expose public URLs.
+- Storage and metadata RLS restrict read, upload and delete operations to proprietor, principal and administrator memberships for the same school.
+- The UI issues 60-second signed URLs only after authenticated access checks. Metadata includes category, original name, MIME type, file size, notes and uploader.
